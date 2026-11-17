@@ -12,12 +12,25 @@ RUN apt-get update && apt-get upgrade -y && apt-get install --no-install-recomme
 #
 RUN apt-get update && apt-get dist-upgrade -y && apt-get install --no-install-recommends -y \
 		cairosvg \
-		clang-format \
 		dos2unix \
 		netcat-openbsd \
 		socat \
 	&& apt-get clean \
 	&& rm -rf /var/lib/apt/lists/*
+
+# clang-format is pinned to one release on every base, from PyPI: its
+# output changed after 18.1.4, and the distro's follows the release —
+# 18.1.3 on 24.04, 21 on 26.04, whose clang-format-18 is 18.1.8. The
+# wheel carries its own binary, so it does not follow the interpreter.
+# The entrypoint puts every /opt/*/bin on PATH, so the venv needs no
+# profile.d entry.
+#
+ENV CLANG_FORMAT_VERSION=18.1.3
+LABEL docker-builder.version.clang-format=$CLANG_FORMAT_VERSION
+
+RUN python3 -m venv /opt/clang-format-env \
+	&& /opt/clang-format-env/bin/pip install --no-cache-dir \
+		"clang-format==$CLANG_FORMAT_VERSION"
 
 # documentation. The venv is a layer of its own so re-pinning it does not
 # re-run apt.
