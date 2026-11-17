@@ -26,7 +26,6 @@ RUN apt-get update && apt-get dist-upgrade -y && apt-get install --no-install-re
 RUN apt-get update && apt-get dist-upgrade -y \
 	&& apt-get install -y \
 		python3-full \
-		python3-dev \
 		python3-clang \
 		libclang-dev \
 		universal-ctags \

@@ -37,6 +37,7 @@ RUN apt-get update && apt-get dist-upgrade -y \
 		libtool-bin \
 		pkg-config \
 		python-is-python3 \
+		python3-dev \
 		python3-pip \
 		python3-setuptools \
 		python3-venv \

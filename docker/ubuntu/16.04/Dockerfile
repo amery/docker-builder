@@ -43,6 +43,7 @@ RUN apt-get update && apt-get dist-upgrade -y && apt-get install --no-install-re
 	man-db \
 	pkg-config \
 	psmisc \
+	python3-dev \
 	python3-pip \
 	python3-setuptools \
 	python3-venv \
