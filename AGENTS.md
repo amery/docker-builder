@@ -1323,6 +1323,34 @@ RUN apt-get install -y --no-install-recommends python3-clang \
     && /opt/sphinx-env/bin/pip install --no-cache-dir "hawkmoth~=0.16.0"
 ```
 
+## Image Tests
+
+`test/` runs checks inside a built image through `docker-builder-run`,
+so the entrypoint and its plugins are in play. A family's tests are a
+host-side driver, `test/<name>/run.sh`, and the scripts it runs in the
+container; both source `test/lib.sh`:
+
+- `t_check <description> <command...>` passes when the command
+  succeeds, `t_check_not` when it fails, and `t_skip` records a check
+  not run. The command runs as an `if` condition, where `set -e` does
+  not hold, so a check function chains its steps with `&&`.
+- `t_done` prints the tally and exits non-zero on any failure.
+- `t_run <case> <cachedir> <command...>` runs the command in `$T_IMAGE`
+  from the workspace `$T_WS`, with its cached home in `<cachedir>` and
+  its output in `$T_OUT/<case>.log`. The driver sets these, plus
+  `T_DIR` (`test/`, mounted at the same path) and `T_BASE` (the
+  repository).
+- `t_run_checks` is `t_run` for a script built on `lib.sh`, and also
+  requires that script's own tally, with a check passed and none failed.
+- `t_image_env <image> <name>` reads the image's `ENV` on the host, as
+  the entrypoint gives the user's shell a clean environment.
+
+`DOCKER_EXTRA_OPTS` and `USER_AMBIENT_CAPS` pass through `t_run` for the
+driver to set per case. The other `docker-builder-run` settings are
+cleared: an inherited `DOCKER_BUILDER_RUN_LIB` would skip the run,
+`DOCKER_BUILD_FORCE` pull the image, `USER_IS_SUDO` keep the command
+root.
+
 ## Code Quality Standards
 
 ### Shell Scripts
