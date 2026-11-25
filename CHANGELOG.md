@@ -58,6 +58,15 @@ All notable changes to docker-builder will be documented in this file.
   a change elsewhere in the tree leaves the other families alone.
   `make clean` removes the new sentinels along with the existing
   markers.
+- Build system: Build images from their current generated copies when
+  `make` runs through a symlink to the tree. `.tag-dirs` held each image
+  directory as an absolute path, which `gen_images_mk.sh` stripped only
+  when it matched the path as typed, so through a symlink the image rules
+  named the generated entrypoint, shared library and plugin copies by
+  absolute paths that no rule in `entrypoint.mk` makes. The image was
+  built with whatever copy it found, and a newer golden copy did not even
+  mark it out of date. `.tag-dirs` now lists directories relative to the
+  tree.
 
 ## [1.26.0] - 2026-08-10
 

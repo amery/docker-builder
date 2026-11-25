@@ -65,9 +65,9 @@ The build system automatically discovers Dockerfiles:
 ```bash
 # gen_tag_dirs.sh lists each directory holding a Dockerfile or a
 # Dockerfile.in, following symlinks so a latest link is listed too,
-# as "<image>:<version>" followed by its directory, or by the target's
-# tag for a link
-find -L * -name Dockerfile -o -name Dockerfile.in
+# as "<image>:<version>" followed by its directory, relative to the
+# tree, or by the target's tag for a link
+find -L ./* -name Dockerfile -o -name Dockerfile.in
 ```
 
 ### 2. Rule Generation
@@ -639,19 +639,27 @@ The build system generates makefiles dynamically:
 
 #### Generation Triggers
 
-1. **rules.mk**: Regenerates when templates change
+1. **rules.mk**: Regenerates when its generator, the templates or the
+   `Makefile` change, and touches `config.mk`
 
    ```bash
-   scripts/gen_rules_mk.sh > rules.mk
+   scripts/gen_rules_mk.sh [VARIABLE...] > rules.mk
    ```
+
+   The arguments are the `@@VARIABLE@@` names the templates use.
 
 2. **images.mk**: Always regenerates, updates only when content changes
 
    ```bash
-   scripts/gen_images_mk.sh > images.mk
+   scripts/gen_images_mk.sh quay.io/amery/ .tag-dirs > images.mk
    ```
 
-3. **entrypoint.mk**: Regenerates when Dockerfiles change
+   The arguments are `PREFIX` and the tag list. Its directories are
+   relative, so the generated rules come out the same whichever path
+   `make` runs from.
+
+3. **entrypoint.mk**: Always regenerates, updates only when content
+   changes
 
    ```bash
    scripts/gen_entrypoint.sh > entrypoint.mk
