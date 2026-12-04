@@ -1,0 +1,23 @@
+// The smallest app AGP builds: one activity, no libraries. A build-tools
+// release other than AGP's default comes from -PbuildTools=<version>.
+
+plugins {
+	id 'com.android.application' version '9.5.1'
+}
+
+android {
+	namespace = 'org.example.t3'
+	compileSdk = 36
+
+	defaultConfig {
+		applicationId = 'org.example.t3'
+		minSdk = 24
+		targetSdk = 36
+		versionCode = 1
+		versionName = '1.0'
+	}
+
+	if (project.hasProperty('buildTools')) {
+		buildToolsVersion = project.property('buildTools')
+	}
+}

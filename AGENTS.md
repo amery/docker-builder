@@ -743,6 +743,9 @@ make BUILDER= <target>
 ### Specialised Images
 
 - **android/11**: Android SDK development
+- **ubuntu-android/26.04**: Android SDK on Ubuntu (latest→26.04)
+- **ubuntu-cordova/26.04**: Cordova and Node.js on ubuntu-android
+  (latest→26.04)
 - **ubuntu-android-studio**: Android Studio with SDK
 - **poky/{18.04,24.04,26.04}**: Yocto/OE builds (latest→26.04)
 - **poky-nodejs-golang/26.04**: Yocto/OE with Node.js and Go (latest→26.04)

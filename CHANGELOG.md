@@ -9,6 +9,21 @@ All notable changes to docker-builder will be documented in this file.
 
 - `docker-golang-builder:1.27`: New image, Go 1.27.1 on `alpine3.24` as
   the rest of the family.
+- `docker-ubuntu-android-builder:26.04`, `docker-ubuntu-cordova-builder:26.04`:
+  New tags, each a real directory with `latest` a symlink onto it, so
+  `:latest` publishes as a retag of `:26.04`.
+- `10-android-sdk`: Keep what the workspace user adds to the SDK —
+  packages AGP or `sdkmanager` install — by overlaying
+  `~/.cache/android-sdk` of the cached home on it. The mount needs
+  `--cap-add SYS_ADMIN` (from a `run-hook.sh` or `DOCKER_EXTRA_OPTS`) and
+  a cached home outside NFS; without them the plugin warns, giving
+  mount's reason, and additions last as long as the container. An SDK
+  that is already a mount point is left alone, and the devcontainer flow
+  gets no overlay.
+- `test/ubuntu-android/`, `test/ubuntu-cordova/`: Image tests, run as
+  `test/<image>/run.sh [image]`: what each image ships, the plugin with
+  and without the capability, and an app build to a signed APK that
+  installs nothing into the SDK.
 
 ### Changed
 
@@ -44,6 +59,29 @@ All notable changes to docker-builder will be documented in this file.
   directory names a series and a nodejs one names a major. A custom
   manager brings the `ENV GO_VERSION` pins under the same rule;
   `ENV NODE_VERSION` stays out, being a floating NodeSource major.
+- `docker-ubuntu-android-builder`: Move from `docker-ubuntu-builder:22.04`
+  to `26.04`, `:latest` included, and take current SDK packages:
+  cmdline-tools 16111833, platforms 36 and 37.0, and build-tools 36.0.0,
+  which was not installed before. The cmdline-tools download is checked
+  against a pinned sha256. The SDK is named by `ANDROID_HOME`, with
+  `ANDROID_SDK_ROOT` kept beside it, `platform-tools` joins
+  `cmdline-tools` on `PATH`, and the SDK is writable by every user.
+- `docker-ubuntu-android-builder`: Drop apt's `gradle`. Its 4.4.1 cannot
+  run on JDK 21; projects bring their own wrapper.
+- `docker-ubuntu-cordova-builder`: Move onto
+  `docker-ubuntu-android-builder:26.04`, `:latest` included, and from
+  NodeSource's Node 18.x to 24.x, with npm, corepack, yarn and pnpm at
+  their latest in place of the pins for Node 18. Gradle 8.14.8, the
+  series of cordova-android's wrapper, is installed from upstream into
+  `/opt/gradle` and checked against its sha256, as cordova-android
+  regenerates a project's wrapper with the `gradle` on `PATH` at every
+  build. `cordova`, `cordova-android` and `cordova-browser` are pinned to
+  their majors, 13, 15 and 7.
+- `10-android-sdk`: Name the SDK by `ANDROID_HOME`, falling back to
+  `ANDROID_SDK_ROOT`, and set nothing up when neither is set.
+  `docker-ubuntu-android-studio-builder` carries the plugin and sets only
+  `ANDROID_SDK_ROOT`, so it now warns at start when run without
+  `SYS_ADMIN`.
 
 ### Fixed
 
@@ -67,6 +105,10 @@ All notable changes to docker-builder will be documented in this file.
   built with whatever copy it found, and a newer golden copy did not even
   mark it out of date. `.tag-dirs` now lists directories relative to the
   tree.
+- `docker-ubuntu-cordova-builder`: Name the alias tags after the cordova
+  and Node actually installed. `builder_version` asked the npm registry
+  for cordova's version, so the tags named the newest release rather
+  than the one in the image — the `13.0*-node18*` tags hold cordova 12.
 
 ## [1.26.0] - 2026-08-10
 

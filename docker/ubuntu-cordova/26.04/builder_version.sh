@@ -1,12 +1,15 @@
 #!/bin/sh
 
+set -eu
+
 # shellcheck disable=SC1091
 . /etc/os-release
 
-APP_VERSION="$(npm info cordova version)"
+# what is installed, not what the registry offers
+APP_VERSION="$(cordova --version)"
 APP_V2=$(echo "$APP_VERSION" | cut -d. -f1-2)
 
-NODE_VERSION="$(dpkg -s nodejs | sed -n 's|^Version: \([^-]\+\).*|\1|p')"
+NODE_VERSION="$(node --version | sed -e 's/^v//')"
 NODE_V2=$(echo "$NODE_VERSION" | cut -d. -f1-2)
 
 echo "$APP_VERSION-node$NODE_VERSION-ubuntu$VERSION_ID"
