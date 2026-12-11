@@ -7,7 +7,7 @@ All notable changes to docker-builder will be documented in this file.
 
 ### Added
 
-- `docker-golang-builder:1.27`: New image, Go 1.27.1 on `alpine3.24` as
+- `docker-golang-builder:1.27`: New image, Go 1.27.5 on `alpine3.24` as
   the rest of the family.
 - `docker-ubuntu-android-builder:26.04`, `docker-ubuntu-cordova-builder:26.04`:
   New tags, each a real directory with `latest` a symlink onto it, so
@@ -28,7 +28,7 @@ All notable changes to docker-builder will be documented in this file.
 ### Changed
 
 - `docker-golang-builder`: Update Go 1.25 to 1.25.14 and Go 1.26 to
-  1.26.8
+  1.26.12
 - `docker-golang-builder:latest`: Move from 1.26 to 1.27
 - `latest`: Move from 24.04 to 26.04 in `docker-ubuntu-builder`,
   `docker-ubuntu-x11-builder`, `docker-ubuntu-nodejs-golang-builder`,
@@ -37,7 +37,7 @@ All notable changes to docker-builder will be documented in this file.
 - `docker-golang-builder:multi`: Rebase onto 1.27 and add 1.26 to the
   source-built set, so the image goes on carrying every series from 1.18
   up to its own base
-- `docker`: Update ubuntu-based golang images to Go 1.27.1
+- `docker`: Update ubuntu-based golang images to Go 1.27.5
 - `docker-golang-builder`: Move the alpine floor of 1.18, 1.20, 1.22 and
   1.24 onto the newer variant upstream publishes for their pinned Go
   patch (3.16 to 3.17, 3.18 to 3.19, 3.20 to 3.21, 3.22 to 3.23). The Go

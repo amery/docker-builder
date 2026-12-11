@@ -1,6 +1,6 @@
 FROM quay.io/amery/docker-ubuntu-builder:24.04
 
-ENV GO_VERSION=1.27.4
+ENV GO_VERSION=1.27.5
 ENV NODE_VERSION=24.x
 
 LABEL docker-builder.version.go="$GO_VERSION"
