@@ -26,6 +26,10 @@ All notable changes to docker-builder will be documented in this file.
   installs nothing into the SDK.
 - `docker-apptly-builder:26.04`: LLVM and clang development, the LLVM and
   libclang headers and libraries, and lld, of the base's LLVM release.
+- `docker-apptly-builder:26.04`: compiler-rt's builtins sources, of the
+  same LLVM release, in `/usr/src/llvm-project-$LLVM_VERSION`, laid out
+  as llvm-project is, for a TinyGo checkout to link as its
+  `llvm-project`.
 
 ### Changed
 

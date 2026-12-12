@@ -57,3 +57,20 @@ RUN apt-get update \
 		lld-$LLVM_VERSION \
 		llvm-$LLVM_VERSION-dev \
 	&& apt-get clean
+
+# compiler-rt's builtins, which TinyGo compiles from source for each target
+# and a source checkout lacks; its releases carry a copy, and no Ubuntu
+# package has the sources. Laid out as llvm-project is, so a checkout's
+# llvm-project linked here puts them where TinyGo looks first. The tag is
+# the release of the LLVM packages above, read from their version.
+#
+RUN src="/usr/src/llvm-project-$LLVM_VERSION" \
+	&& tag="llvmorg-$(dpkg-query -W -f '${source:Upstream-Version}' \
+		"llvm-$LLVM_VERSION-dev")" \
+	&& git init -q "$src" \
+	&& git -C "$src" remote add origin https://github.com/llvm/llvm-project.git \
+	&& git -C "$src" sparse-checkout set compiler-rt/lib/builtins \
+	&& git -C "$src" fetch -q --depth 1 --filter=blob:none origin \
+		"refs/tags/$tag" \
+	&& git -C "$src" checkout -q FETCH_HEAD \
+	&& rm -rf "$src/.git"
