@@ -30,6 +30,14 @@ All notable changes to docker-builder will be documented in this file.
   same LLVM release, in `/usr/src/llvm-project-$LLVM_VERSION`, laid out
   as llvm-project is, for a TinyGo checkout to link as its
   `llvm-project`.
+- `docker-apptly-builder:24.04`, `docker-apptly-builder:26.04`:
+  WebAssembly tooling. wasmtime 48.0.11 (LTS), checked against the
+  release's published sha256, and Go's `go_wasip1_wasm_exec` and
+  `go_js_wasm_exec` linked onto `PATH`, so `GOOS=wasip1 go test` runs
+  under wasmtime and `GOOS=js go test` under node. binaryen, for
+  `wasm-opt`.
+- `test/apptly/`: Image tests for the WebAssembly tooling, run as
+  `test/apptly/run.sh [image]`.
 
 ### Changed
 
