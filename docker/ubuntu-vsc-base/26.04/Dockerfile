@@ -30,7 +30,6 @@ RUN apt-get update && apt-get dist-upgrade -y \
 		autoconf-archive \
 		automake \
 		bison \
-		clang \
 		cmake \
 		flex \
 		gawk \
@@ -44,6 +43,24 @@ RUN apt-get update && apt-get dist-upgrade -y \
 		time \
 		vim \
 	&& apt-get clean
+
+#
+# clang, from the LLVM release named here rather than Ubuntu's default
+# (21 on 26.04). The unversioned packages follow that default, so they
+# are left out, and any one of them installed later brings 21 back beside
+# this one: images built on this one name their LLVM packages after
+# LLVM_VERSION. The commands the unversioned clang would link are linked
+# to this release instead.
+#
+ENV LLVM_VERSION=22
+LABEL docker-builder.version.llvm=$LLVM_VERSION
+
+RUN apt-get update && apt-get install --no-install-recommends -y \
+		clang-$LLVM_VERSION \
+	&& apt-get clean \
+	&& for x in clang clang++ clang-cl clang-cpp clang-scan-deps; do \
+		ln -s "$x-$LLVM_VERSION" "/usr/bin/$x"; \
+	done
 
 #
 # debugging

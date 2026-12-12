@@ -1326,10 +1326,12 @@ different reason. `clang.cindex` loads `libclang.so`, and Ubuntu ships only
 raises `LibclangError` at the first header parsed — a failure that surfaces
 during a documentation build rather than at image build time.
 `python3-clang` asks for the versioned name and matches the libclang built
-beside it:
+beside it. On 26.04 the base names its LLVM release in `LLVM_VERSION`, so
+ask for that release's binding: the unversioned package follows Ubuntu's
+default LLVM and brings a second one in beside the base's clang.
 
 ```dockerfile
-RUN apt-get install -y --no-install-recommends python3-clang \
+RUN apt-get install -y --no-install-recommends python3-clang-$LLVM_VERSION \
     && python3 -m venv --system-site-packages /opt/sphinx-env \
     && /opt/sphinx-env/bin/pip install --no-cache-dir "hawkmoth~=0.16.0"
 ```

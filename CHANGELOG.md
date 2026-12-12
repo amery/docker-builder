@@ -24,9 +24,20 @@ All notable changes to docker-builder will be documented in this file.
   `test/<image>/run.sh [image]`: what each image ships, the plugin with
   and without the capability, and an app build to a signed APK that
   installs nothing into the SDK.
+- `docker-apptly-builder:26.04`: LLVM and clang development, the LLVM and
+  libclang headers and libraries, and lld, of the base's LLVM release.
 
 ### Changed
 
+- `docker-ubuntu-builder:26.04`, `docker-ubuntu-vsc-base-builder:26.04`:
+  Take clang from LLVM 22 rather than Ubuntu's default, 21. The release
+  is `LLVM_VERSION` in the environment and the
+  `docker-builder.version.llvm` label, and `clang`, `clang++`, `clang-cl`,
+  `clang-cpp` and `clang-scan-deps` link to it. The unversioned packages
+  would bring 21 back beside it, so the images built on these name their
+  LLVM packages after `LLVM_VERSION`: `docker-micrologic-builder:26.04`
+  and `docker-micrologic-poky-builder:26.04` take `python3-clang` and
+  libclang from 22.
 - `docker-golang-builder`: Update Go 1.25 to 1.25.14 and Go 1.26 to
   1.26.12
 - `docker-golang-builder:latest`: Move from 1.26 to 1.27

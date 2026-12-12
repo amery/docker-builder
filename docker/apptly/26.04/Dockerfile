@@ -47,3 +47,13 @@ RUN apt-get update && apt-get upgrade -y && apt-get install --no-install-recomme
 	protoc-gen-go \
 	socat \
 	&& apt-get clean
+
+# LLVM and clang development: the LLVM and libclang headers and libraries,
+# and lld, of the base's LLVM_VERSION, matching its clang.
+#
+RUN apt-get update \
+	&& apt-get install --no-install-recommends -y \
+		libclang-$LLVM_VERSION-dev \
+		lld-$LLVM_VERSION \
+		llvm-$LLVM_VERSION-dev \
+	&& apt-get clean

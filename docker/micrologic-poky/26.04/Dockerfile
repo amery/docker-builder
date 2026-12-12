@@ -39,8 +39,8 @@ RUN python3 -m venv /opt/clang-format-env \
 RUN apt-get update && apt-get dist-upgrade -y \
 	&& apt-get install -y \
 		python3-full \
-		python3-clang \
-		libclang-dev \
+		python3-clang-$LLVM_VERSION \
+		libclang-$LLVM_VERSION-dev \
 		universal-ctags \
 	&& apt-get clean \
 	&& rm -rf /var/lib/apt/lists/*
