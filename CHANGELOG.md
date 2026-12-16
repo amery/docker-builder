@@ -105,6 +105,8 @@ All notable changes to docker-builder will be documented in this file.
   `docker-ubuntu-android-studio-builder` carries the plugin and sets only
   `ANDROID_SDK_ROOT`, so it now warns at start when run without
   `SYS_ADMIN`.
+- `10-android-sdk`: Put the SDK's `emulator` directory on `PATH`, beside
+  `platform-tools` and `cmdline-tools`.
 
 ### Fixed
 

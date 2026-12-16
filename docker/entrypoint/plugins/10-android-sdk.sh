@@ -48,7 +48,9 @@ if [ -n "$sdk" ]; then
 export JAVA_HOME="$JAVA_HOME"
 export ANDROID_HOME="$sdk"
 export ANDROID_SDK_ROOT="$sdk"
-path_prepend "\${ANDROID_HOME}/cmdline-tools/latest/bin" "\${ANDROID_HOME}/platform-tools"
+path_prepend "\${ANDROID_HOME}/emulator" \\
+	"\${ANDROID_HOME}/cmdline-tools/latest/bin" \\
+	"\${ANDROID_HOME}/platform-tools"
 EOT
 fi
 unset sdk upper why
