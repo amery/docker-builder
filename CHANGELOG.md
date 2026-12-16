@@ -12,6 +12,8 @@ All notable changes to docker-builder will be documented in this file.
 - `docker-ubuntu-android-builder:26.04`, `docker-ubuntu-cordova-builder:26.04`:
   New tags, each a real directory with `latest` a symlink onto it, so
   `:latest` publishes as a retag of `:26.04`.
+- `docker-ubuntu-android-studio-builder:2026.2`: New tag, named after
+  Studio's series, a real directory with `latest` a symlink onto it.
 - `10-android-sdk`: Keep what the workspace user adds to the SDK —
   packages AGP or `sdkmanager` install — by overlaying
   `~/.cache/android-sdk` of the cached home on it. The mount needs
@@ -102,9 +104,16 @@ All notable changes to docker-builder will be documented in this file.
   their majors, 13, 15 and 7.
 - `10-android-sdk`: Name the SDK by `ANDROID_HOME`, falling back to
   `ANDROID_SDK_ROOT`, and set nothing up when neither is set.
-  `docker-ubuntu-android-studio-builder` carries the plugin and sets only
-  `ANDROID_SDK_ROOT`, so it now warns at start when run without
-  `SYS_ADMIN`.
+- `docker-ubuntu-android-studio-builder`: Move from
+  `docker-ubuntu-vscode-builder:22.04` onto
+  `docker-ubuntu-android-builder:26.04`, `:latest` included, taking the
+  JDK, the SDK and the `10-android-sdk` plugin from it, and adding the
+  X11 layer of `docker-ubuntu-x11-builder`. VS Code goes with the old
+  base, and the `-vscode` part of the alias tags with it. Studio moves
+  from 2022.3.1.19 to 2026.2.1.8 (Rabbit 1), from the codename-named
+  tarball and checked against its sha256, and unpacks into
+  `/opt/android-studio`, whose `bin/studio` launcher replaces the image's
+  wrapper on `PATH`. The emulator installs into the SDK.
 - `10-android-sdk`: Put the SDK's `emulator` directory on `PATH`, beside
   `platform-tools` and `cmdline-tools`.
 
